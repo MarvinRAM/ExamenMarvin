@@ -143,5 +143,20 @@ def test():
 def dispositivos_html():
     return render_template_string(HTML_TEMPLATE, dispositivos=dispositivos)
 
+@app.route("/dispositivos/<device_id>", methods=["PUT"])
+def modificar_dispositivo(device_id):
+    if device_id not in dispositivos:
+        return jsonify({"mensaje": "Dispositivo no encontrado"}), 404
+    
+    datos = request.get_json()
+
+    for campo, valor in datos.items():
+        dispositivos[device_id][campo] = valor
+
+    return jsonify({
+        "mensaje": f"Dispositivo '{device_id}' modificado correctamente",
+        "dispositivo": dispositivos[device_id]
+    }), 200
+
 if __name__ == '__main__':
     app.run(debug=True)
