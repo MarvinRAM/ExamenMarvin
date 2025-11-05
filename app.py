@@ -158,5 +158,17 @@ def modificar_dispositivo(device_id):
         "dispositivo": dispositivos[device_id]
     }), 200
 
+@app.route("/dispositivos", methods=["POST"])
+def agregar_dispositivo():
+    nuevo_dispositivo = request.get_json()
+    device_id = nuevo_dispositivo.get("id")
+    if device_id in dispositivos:
+        return jsonify({"mensaje": "Ese ID ya existe, usa otro."}), 400
+    dispositivos[device_id] = nuevo_dispositivo
+    return jsonify({
+        "mensaje": "Dispositivo agregado correctamente",
+        "dispositivo": nuevo_dispositivo
+    }), 201
+   
 if __name__ == '__main__':
     app.run(debug=True)
